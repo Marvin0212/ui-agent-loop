@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="target-viewport" content="1280x800">
+<title>Dashboard</title>
+<style>
+  :root {
+    --sidebar: #111827;
+    --sidebar-ink: #9ca3af;
+    --accent: #6366f1;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --green: #10b981;
+    --red: #ef4444;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    height: 100vh;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .sidebar {
+    width: 224px;
+    background: var(--sidebar);
+    color: var(--sidebar-ink);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; padding: 0 10px 22px; }
+  .logo-mark { width: 26px; height: 26px; border-radius: 7px; background: var(--accent); }
+  .logo span { color: #ffffff; font-size: 16px; font-weight: 700; }
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--sidebar-ink);
+    text-decoration: none;
+    margin-bottom: 2px;
+  }
+  .nav a.active { background: #1f2937; color: #ffffff; }
+  .dot { width: 7px; height: 7px; border-radius: 2px; background: #4b5563; }
+  .active .dot { background: var(--accent); }
+  .user { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px; }
+  .avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: #374151;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .user .name { color: #e5e7eb; font-size: 13px; font-weight: 600; }
+  .user .role { font-size: 11px; }
+
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .topbar {
+    height: 60px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    gap: 16px;
+  }
+  .topbar h1 { font-size: 17px; font-weight: 700; color: var(--ink); }
+  .search {
+    margin-left: auto;
+    width: 260px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .topbar .avatar { background: var(--accent); }
+
+  .content { padding: 24px 28px; overflow: hidden; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .stat .label { font-size: 12.5px; color: var(--muted); }
+  .stat .value { margin-top: 8px; font-size: 26px; font-weight: 700; color: var(--ink); }
+  .delta { margin-top: 6px; font-size: 12px; font-weight: 600; }
+  .delta.up { color: var(--green); }
+  .delta.down { color: var(--red); }
+  .delta span { color: var(--muted); font-weight: 400; }
+
+  .panels { margin-top: 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .panel h2 { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .panel .hint { margin-top: 3px; font-size: 12px; color: var(--muted); }
+
+  .chart { margin-top: 22px; display: flex; align-items: flex-end; gap: 14px; height: 210px; }
+  .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+  .bar i { display: block; background: #e0e7ff; border-radius: 6px 6px 0 0; }
+  .bar.hot i { background: var(--accent); }
+  .bar b {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .feed { margin-top: 14px; }
+  .item { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid #f1f5f9; }
+  .item:last-child { border-bottom: none; }
+  .pin { margin-top: 4px; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .item .what { font-size: 13px; color: var(--ink); line-height: 1.4; }
+  .item .what b { font-weight: 600; }
+  .item .when { margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo"><div class="logo-mark"></div><span>Pulse</span></div>
+    <nav class="nav">
+      <a class="active" href="#"><span class="dot"></span>Overview</a>
+      <a href="#"><span class="dot"></span>Analytics</a>
+      <a href="#"><span class="dot"></span>Customers</a>
+      <a href="#"><span class="dot"></span>Billing</a>
+      <a href="#"><span class="dot"></span>Settings</a>
+    </nav>
+    <div class="user">
+      <div class="avatar">MS</div>
+      <div><div class="name">Marvin S.</div><div class="role">Admin</div></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1>Overview</h1>
+      <input class="search" value="Search customers, invoices…">
+      <div class="avatar">MS</div>
+    </header>
+
+    <div class="content">
+      <section class="cards">
+        <div class="stat">
+          <div class="label">Monthly revenue</div>
+          <div class="value">$48,290</div>
+          <div class="delta up">+12.4% <span>vs last month</span></div>
+        </div>
+        <div class="stat">
+          <div class="label">Active users</div>
+          <div class="value">9,301</div>
+          <div class="delta up">+3.1% <span>vs last month</span></div>
+        </div>
+        <div class="stat">
+          <div class="label">Churn rate</div>
+          <div class="value">2.1%</div>
+          <div class="delta down">+0.3% <span>vs last month</span></div>
+        </div>
+        <div class="stat">
+          <div class="label">Open tickets</div>
+          <div class="value">37</div>
+          <div class="delta up">−8 <span>since Monday</span></div>
+        </div>
+      </section>
+
+      <section class="panels">
+        <div class="panel">
+          <h2>Revenue</h2>
+          <p class="hint">Last 12 months, in thousands</p>
+          <div class="chart">
+            <div class="bar"><i style="height:34%"></i><b>Jan</b></div>
+            <div class="bar"><i style="height:46%"></i><b>Feb</b></div>
+            <div class="bar"><i style="height:41%"></i><b>Mar</b></div>
+            <div class="bar"><i style="height:58%"></i><b>Apr</b></div>
+            <div class="bar"><i style="height:52%"></i><b>May</b></div>
+            <div class="bar"><i style="height:66%"></i><b>Jun</b></div>
+            <div class="bar"><i style="height:61%"></i><b>Jul</b></div>
+            <div class="bar"><i style="height:74%"></i><b>Aug</b></div>
+            <div class="bar"><i style="height:69%"></i><b>Sep</b></div>
+            <div class="bar"><i style="height:82%"></i><b>Oct</b></div>
+            <div class="bar"><i style="height:77%"></i><b>Nov</b></div>
+            <div class="bar hot"><i style="height:92%"></i><b>Dec</b></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Recent activity</h2>
+          <p class="hint">Across all workspaces</p>
+          <div class="feed">
+            <div class="item">
+              <span class="pin" style="background:#10b981"></span>
+              <div><div class="what"><b>Acme Corp</b> upgraded to the Scale plan</div>
+                   <div class="when">12 minutes ago</div></div>
+            </div>
+            <div class="item">
+              <span class="pin" style="background:#6366f1"></span>
+              <div><div class="what"><b>Nadia K.</b> invited 4 teammates</div>
+                   <div class="when">48 minutes ago</div></div>
+            </div>
+            <div class="item">
+              <span class="pin" style="background:#f59e0b"></span>
+              <div><div class="what">Invoice <b>#8841</b> is 3 days overdue</div>
+                   <div class="when">2 hours ago</div></div>
+            </div>
+            <div class="item">
+              <span class="pin" style="background:#ef4444"></span>
+              <div><div class="what">Payment failed for <b>Borealis Ltd</b></div>
+                   <div class="when">5 hours ago</div></div>
+            </div>
+            <div class="item">
+              <span class="pin" style="background:#10b981"></span>
+              <div><div class="what"><b>Jules M.</b> resolved 9 support tickets</div>
+                   <div class="when">Yesterday</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

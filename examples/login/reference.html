@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="target-viewport" content="1080x700">
+<title>Login</title>
+<style>
+  :root {
+    --navy-1: #0f172a;
+    --navy-2: #1e293b;
+    --accent: #38bdf8;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    min-height: 100vh;
+  }
+  .brand {
+    width: 46%;
+    background: linear-gradient(200deg, var(--navy-2) 0%, var(--navy-1) 70%);
+    color: #ffffff;
+    padding: 56px;
+    display: flex;
+    flex-direction: column;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-mark {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #6366f1);
+  }
+  .logo-name { font-size: 18px; font-weight: 700; }
+  .brand h1 {
+    margin-top: 140px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .brand p {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    max-width: 360px;
+  }
+  .stats { margin-top: auto; display: flex; gap: 40px; }
+  .stat .num { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .stat .label { margin-top: 4px; font-size: 12px; color: #94a3b8; }
+  .pane {
+    flex: 1;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .form { width: 360px; }
+  .form h2 { font-size: 26px; font-weight: 700; color: var(--ink); }
+  .sub { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  label {
+    display: block;
+    margin: 22px 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  input {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f8fafc;
+  }
+  .row {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .remember { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .box { width: 15px; height: 15px; border: 1.5px solid #cbd5e1; border-radius: 4px; }
+  .forgot { color: #4f46e5; font-weight: 600; text-decoration: none; }
+  .submit {
+    margin-top: 24px;
+    width: 100%;
+    padding: 12px 0;
+    background: var(--navy-1);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+  }
+  .divider {
+    margin: 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .sso {
+    width: 100%;
+    padding: 11px 0;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .signup { margin-top: 26px; text-align: center; font-size: 13px; color: var(--muted); }
+  .signup a { color: #4f46e5; font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+  <aside class="brand">
+    <div class="logo"><div class="logo-mark"></div><span class="logo-name">Northlight</span></div>
+    <h1>Ship your best work,<br>every single day.</h1>
+    <p>One workspace for planning, tracking and shipping — built for teams that move fast.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">12k+</div><div class="label">TEAMS ONBOARD</div></div>
+      <div class="stat"><div class="num">99.98%</div><div class="label">UPTIME LAST YEAR</div></div>
+      <div class="stat"><div class="num">4.9</div><div class="label">AVERAGE RATING</div></div>
+    </div>
+  </aside>
+  <main class="pane">
+    <div class="form">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to your Northlight workspace.</p>
+      <label>Email</label>
+      <input type="email" value="marvin@northlight.app">
+      <label>Password</label>
+      <input type="password" value="••••••••••">
+      <div class="row">
+        <span class="remember"><span class="box"></span>Remember me</span>
+        <a class="forgot" href="#">Forgot password?</a>
+      </div>
+      <button class="submit">Sign in</button>
+      <div class="divider">OR CONTINUE WITH</div>
+      <button class="sso">Single sign-on (SSO)</button>
+      <p class="signup">Don't have an account? <a href="#">Start a free trial</a></p>
+    </div>
+  </main>
+</body>
+</html>
